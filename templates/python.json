@@ -1,0 +1,54 @@
+{
+    "topic_01": {
+        "code": "# Python installation via python.org or Anaconda\nprint('Welcome to Python!')",
+        "explanation": "Overview of Python features and installation steps for setting up the environment."
+    },
+    "topic_02": {
+        "code": "a = 10\nb = 3.14\nc = 'Hello'",
+        "explanation": "Python uses dynamic typing and supports data types like int, float, and str."
+    },
+    "topic_03": {
+        "code": "x = 5 + 2\nx *= 3\nprint(x)",
+        "explanation": "Python supports arithmetic, logical, and assignment operators for expressions and logic."
+    },
+    "topic_04": {
+        "code": "for i in range(3):\n    if i % 2 == 0:\n        print(i, 'Even')\n    else:\n        print(i, 'Odd')",
+        "explanation": "Control flow is managed using if, elif, else statements and loop constructs like for and while."
+    },
+    "topic_05": {
+        "code": "def greet(name):\n    return f'Hello {name}'\n\ndef add(*args):\n    return sum(args)",
+        "explanation": "Python functions support default args, *args for variable input, and lambda for one-liners."
+    },
+    "topic_06": {
+        "code": "my_list = [1, 2, 3]\nmy_tuple = (4, 5, 6)",
+        "explanation": "Python provides Lists (mutable) and Tuples (immutable) for storing collections."
+    },
+    "topic_07": {
+        "code": "s = 'Python'\nprint(s[1:4])",
+        "explanation": "Strings in Python support slicing and built-in methods via the str class."
+    },
+    "topic_08": {
+        "code": "# Python has no explicit pointers. Everything is a reference to an object.",
+        "explanation": "Pointers are not available in Python. All variables are references to objects."
+    },
+    "topic_09": {
+        "code": "class Person:\n    def __init__(self, name):\n        self.name = name",
+        "explanation": "Python uses classes with __init__ for constructors to initialize objects."
+    },
+    "topic_10": {
+        "code": "class Animal:\n    def speak(self):\n        print('Sound')\n\nclass Dog(Animal):\n    def speak(self):\n        print('Bark')",
+        "explanation": "OOP in Python includes Encapsulation, Inheritance, and Polymorphism."
+    },
+    "topic_11": {
+        "code": "with open('file.txt', 'w') as f:\n    f.write('Hello World')",
+        "explanation": "Python handles files using open(), read(), write(), and with context manager."
+    },
+    "topic_12": {
+        "code": "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print('Cannot divide by zero')",
+        "explanation": "Python uses try, except, finally blocks for exception handling."
+    },
+    "topic_13": {
+        "code": "def decorator(func):\n    def wrapper():\n        print('Before')\n        func()\n        print('After')\n    return wrapper",
+        "explanation": "Python supports advanced topics like decorators, generators, and reusable modules."
+    }
+}

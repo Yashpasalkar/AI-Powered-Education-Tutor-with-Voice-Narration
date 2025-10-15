@@ -1,0 +1,54 @@
+{
+    "topic_01": {
+        "code": "// Java Introduction\n// Features: Platform-independent, Object-oriented\n// JVM executes bytecode",
+        "explanation": "Introduction to Java: history, features, JVM architecture, and comparison with C++ OOP concepts."
+    },
+    "topic_02": {
+        "code": "int num = 10;\ndouble pi = 3.14;\nString name = \"Java\";",
+        "explanation": "Java supports primitive types (int, double, char) and reference types (objects, arrays, strings)."
+    },
+    "topic_03": {
+        "code": "int a = 10, b = 5;\nSystem.out.println(a + b);\nSystem.out.println(a > b && b < 10);",
+        "explanation": "Java supports arithmetic, relational, and logical operators for numeric and boolean operations."
+    },
+    "topic_04": {
+        "code": "int x = 5;\nif (x > 0) System.out.println(\"Positive\");\nswitch(x) { case 5: System.out.println(\"Five\"); break; }",
+        "explanation": "Java uses if, else, switch, for, while, and do-while for decision making and loops."
+    },
+    "topic_05": {
+        "code": "int sum(int a, int b) { return a + b; }\n// Overloading\nint sum(int a, int b, int c) { return a + b + c; }",
+        "explanation": "Java supports methods and function overloading for code reusability and polymorphism."
+    },
+    "topic_06": {
+        "code": "int[] arr = {1, 2, 3};\nArrayList<String> list = new ArrayList<>();",
+        "explanation": "Java uses arrays for fixed-size collections and collections framework (ArrayList, HashMap) for dynamic storage."
+    },
+    "topic_07": {
+        "code": "String s = \"Java\";\nSystem.out.println(s.length());\nSystem.out.println(s.substring(1));",
+        "explanation": "Java provides String class with built-in methods for manipulation and access."
+    },
+    "topic_08": {
+        "code": "int a = 5;\nInteger obj = a;  // Autoboxing\nSystem.out.println(obj);",
+        "explanation": "Java uses references and objects instead of pointers like C/C++."
+    },
+    "topic_09": {
+        "code": "class MyClass {\n    int x = 10;\n}\n// Java supports both class and struct-like behavior via classes only.",
+        "explanation": "Java supports class-based structure for encapsulating data and behavior (no struct like C++)."
+    },
+    "topic_10": {
+        "code": "class Animal {}\nclass Dog extends Animal {}\n// Interface and Abstraction supported",
+        "explanation": "OOP in Java includes Inheritance, Polymorphism, and Abstraction using classes and interfaces."
+    },
+    "topic_11": {
+        "code": "FileWriter fw = new FileWriter(\"file.txt\");\nfw.write(\"Hello\");\nfw.close();",
+        "explanation": "Java uses FileReader, FileWriter, BufferedReader, etc., for reading and writing files."
+    },
+    "topic_12": {
+        "code": "try {\n  int x = 5/0;\n} catch(Exception e) {\n  System.out.println(\"Error\");\n}",
+        "explanation": "Java handles exceptions using try-catch-finally blocks for robust code."
+    },
+    "topic_13": {
+        "code": "class Task extends Thread {\n  public void run() { System.out.println(\"Running\"); }\n}\nnew Task().start();",
+        "explanation": "Java supports multithreading, interfaces, and packages to build complex applications."
+    }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Educational Tutor</title>
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #e1f5fe);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #004d40;
+      color: white;
+      height: 100vh;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 10px 15px;
+      margin: 10px 0;
+      text-decoration: none;
+      background: #00695c;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .sidebar a:hover {
+      background: #00796b;
+    }
+
+    .bottom-links {
+      margin-top: auto;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    textarea, select, button {
+      width: 100%;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    textarea {
+      height: 200px;
+      padding: 10px;
+      font-family: monospace;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .section {
+      background: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-left: 6px solid #00796b;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #004d40;
+    }
+
+    .welcome {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-links {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .quiz-links a {
+      text-decoration: none;
+      background-color: #00695c;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    .quiz-links a:hover {
+      background-color: #004d40;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>👨‍💻 Languages</h2>
+      <a href="/">Python</a>
+      <a href="/c">C</a>
+      <a href="/cpp">C++</a>
+      <a href="/java">Java</a>
+      <a href="/about">About Us</a>
+    </div>
+
+    <div class="bottom-links">
+      <a href="/progress">📊 My Progress</a>
+      <a href="/logout">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="header">
+      <h1>💡 AI Educational Tutor with Voice Narration</h1>
+      <div class="welcome">
+        Welcome <strong>{{ session['user'] }}</strong>
+      </div>
+    </div>
+
+    <!-- Quiz Links -->
+    <div class="quiz-links">
+      <a href="/quiz/{{ language }}">🧩 Take {{ language|capitalize }} Quiz</a>
+      <a href="/progress">📈 View Progress</a>
+    </div>
+
+    <!-- Topic Selection -->
+    <label for="topic">Choose a Topic:</label>
+    <select id="topic">
+      <option value="topic_01">1. Basics</option>
+      <option value="topic_02">2. Data Types</option>
+      <option value="topic_03">3. Operators</option>
+      <option value="topic_04">4. Loops</option>
+      <option value="topic_05">5. Functions</option>
+      <option value="topic_06">6. Lists & Tuples</option>
+      <option value="topic_07">7. Strings</option>
+      <option value="topic_09">8. Classes</option>
+      <option value="topic_10">9. Inheritance (OOP)</option>
+      <option value="topic_11">10. File Handling</option>
+      <option value="topic_12">11. Exception Handling</option>
+      <option value="topic_13">12. Decorators</option>
+    </select>
+
+    <button onclick="loadExplanation()">📘 Load Explanation</button>
+
+    <!-- Explanation -->
+    <div class="section" id="explanation">📖 Explanation will appear here...</div>
+
+    <!-- Code Editor -->
+    <form id="codeForm">
+      <textarea name="code" id="code" placeholder="Write or modify your {{ language|capitalize }} code here..."></textarea>
+      <button type="submit">▶ Run Code</button>
+    </form>
+
+    <!-- Output -->
+    <div class="section" id="output">🖥️ Output will appear here...</div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // Voice output
+    function speak(text) {
+      const synth = window.speechSynthesis;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      synth.speak(utter);
+    }
+
+    // Load explanation and sample code
+    function loadExplanation() {
+      const topic = document.getElementById("topic").value;
+      const lang = "{{ language }}";
+      fetch('/get_explanation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `topic=${encodeURIComponent(topic)}&language=${encodeURIComponent(lang)}`
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("code").value = data.code;
+        document.getElementById("explanation").innerText = "📖 " + data.explanation;
+        speak(data.explanation);
+      });
+    }
+
+    // Run code and show output
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("codeForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        fetch("/run_code", {
+          method: "POST",
+          body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("output").innerText = "🖥️ " + data.output;
+        })
+        .catch(err => {
+          document.getElementById("output").innerText = "❌ Error: " + err;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

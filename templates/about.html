@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>About - AI Coding Tutor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4fbfb; color:#023233; }
+    .wrap { max-width:900px; margin:40px auto; padding:20px; }
+    .card { background:white; padding:20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+    h1 { margin-top:0; color:#00695c; }
+    p { color:#4b6664; line-height:1.5; }
+    ul { color:#4b6664; }
+    .small { font-size:13px; color:#6c8b89; margin-top:8px; }
+    .actions { margin-top:18px; display:flex; gap:10px; }
+    a.button { background:#00796b; color:white; padding:8px 12px; text-decoration:none; border-radius:6px; }
+    a.link { color:#00695c; text-decoration:none; font-size:14px; align-self:center; }
+    footer { margin-top:18px; font-size:13px; color:#7c9b99; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>About AI Coding Tutor</h1>
+
+      {% if session.get('user') %}
+        <p class="small">Signed in as <strong>{{ session['user'] }}</strong></p>
+      {% endif %}
+
+      <p>
+        AI Coding Tutor is a lightweight web app to learn and practice programming fundamentals
+        in <strong>Python, C, C++ and Java</strong>. It combines short topic explanations, an in-browser
+        code runner and quick quizzes to help you practice and track progress.
+      </p>
+
+      <h3>What you can do</h3>
+      <ul>
+        <li>Read concise topic explanations and example code.</li>
+        <li>Write and run small code snippets directly in the browser (for learning/testing).</li>
+        <li>Take short, language-specific quizzes — attempts are saved to your profile.</li>
+        <li>View your quiz history and best scores on the Progress page.</li>
+      </ul>
+
+      <h3>How it works (3 steps)</h3>
+      <ol>
+        <li>Pick a language and a topic.</li>
+        <li>Study the example, edit it, and run the code.</li>
+        <li>Take the short quiz to check understanding — results are recorded.</li>
+      </ol>
+
+      <div class="actions">
+        <!-- <a class="button" href="/quiz/python">Take Python Quiz</a> -->
+        <a class="button" href="/">Learn And Practice</a>
+      </div>
+
+      <!-- <p class="small">Note: For public deployments, use hashed passwords and a sandboxed execution environment. This app is intended for learning and demo purposes.</p> -->
+    </div>
+
+    <footer>
+      © AI Coding Tutor
+    </footer>
+  </div>
+</body>
+</html>

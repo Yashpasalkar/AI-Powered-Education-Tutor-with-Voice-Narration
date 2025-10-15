@@ -1,0 +1,46 @@
+{
+    "topic_01": {
+        "code": "int a = 5, b = 3;\nint sum = a + b;\nint result = a & b; // Bitwise AND",
+        "explanation": "C provides arithmetic (+, -, *, /), logical (&&, ||), and bitwise (&, |, ^) operators."
+    },
+    "topic_02": {
+        "code": "int x = 5;\nif (x > 0) printf(\"Positive\");\nelse printf(\"Non-positive\");",
+        "explanation": "Control statements include if, else, switch-case, for loop, while loop, and do-while."
+    },
+    "topic_03": {
+        "code": "int add(int a, int b) {\n    return a + b;\n}",
+        "explanation": "Functions in C are declared with return types and support arguments and return values."
+    },
+    "topic_04": {
+        "code": "int arr[5] = {1, 2, 3, 4, 5};\nfor(int i = 0; i < 5; i++) printf(\"%d \", arr[i]);",
+        "explanation": "C arrays are static memory blocks used to store fixed-size collections of elements."
+    },
+    "topic_05": {
+        "code": "#include<string.h>\nchar str[20];\nstrcpy(str, \"Hello C\");",
+        "explanation": "Strings in C are arrays of characters terminated by a null character `\\0`."
+    },
+    "topic_06": {
+        "code": "int x = 10;\nint *ptr = &x;\nprintf(\"%d\", *ptr);",
+        "explanation": "Pointers store memory addresses and allow direct memory access in C."
+    },
+    "topic_07": {
+        "code": "struct Student {\n    int id;\n    char name[20];\n};",
+        "explanation": "Structures group different data types under a single name and support record representation."
+    },
+    "topic_08": {
+        "code": "// C does not support OOP directly.\n// Use structs with function pointers for OOP-like behavior.",
+        "explanation": "OOP concepts are not native to C, but basic encapsulation can be simulated using structs."
+    },
+    "topic_09": {
+        "code": "#include<stdio.h>\nFILE *f = fopen(\"data.txt\", \"w\");\nfprintf(f, \"Hello\");\nfclose(f);",
+        "explanation": "File I/O in C uses FILE pointers with functions like fopen, fprintf, fscanf, fclose."
+    },
+    "topic_10": {
+        "code": "// C has no built-in exception handling.\n// Use return codes or errno for error handling.",
+        "explanation": "C does not support exception handling. Errors are managed using return values and macros."
+    },
+    "topic_11": {
+        "code": "// Advanced topics in C include macros, memory management, and dynamic allocation.",
+        "explanation": "Advanced concepts like macros, preprocessor directives, and malloc/free for dynamic memory."
+    }
+}

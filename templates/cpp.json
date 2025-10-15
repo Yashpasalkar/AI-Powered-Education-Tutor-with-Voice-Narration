@@ -1,0 +1,54 @@
+{
+    "topic_01": {
+        "code": "// C++ evolved from C with OOP support and features like classes, inheritance, and templates.",
+        "explanation": "C++ is an extension of C that supports Object-Oriented Programming, strong typing, and abstraction."
+    },
+    "topic_02": {
+        "code": "int a = 5;\nchar c = 'A';\nfloat f = 3.14;\ndouble d = 6.28;",
+        "explanation": "C++ supports various primitive data types including int, char, float, and double."
+    },
+    "topic_03": {
+        "code": "int a = 10, b = 5;\ncout << a + b << endl;\ncout << (a > b && b < 10);",
+        "explanation": "C++ includes arithmetic, relational, logical, and bitwise operators for operations and conditions."
+    },
+    "topic_04": {
+        "code": "int x = 3;\nif (x == 3) cout << \"Three\";\nswitch(x) { case 3: cout << \"Switch Three\"; break; }",
+        "explanation": "Control statements in C++ include if, else, switch, for loop, while, and do-while."
+    },
+    "topic_05": {
+        "code": "int add(int a, int b) { return a + b; }\nint add(int a, int b, int c) { return a + b + c; }",
+        "explanation": "C++ allows function overloading by defining multiple functions with the same name but different parameters."
+    },
+    "topic_06": {
+        "code": "int arr[5] = {1, 2, 3, 4, 5};\nfor (int i = 0; i < 5; i++) cout << arr[i];",
+        "explanation": "Arrays in C++ store fixed-size sequential collections of elements of the same type."
+    },
+    "topic_07": {
+        "code": "#include <cstring>\nchar str[20]; strcpy(str, \"Hello\");",
+        "explanation": "C++ uses C-style character arrays and the `<cstring>` library for string manipulation."
+    },
+    "topic_08": {
+        "code": "int x = 10;\nint* ptr = &x;\ncout << *ptr;",
+        "explanation": "Pointers in C++ store memory addresses and enable low-level memory manipulation."
+    },
+    "topic_09": {
+        "code": "struct Point { int x, y; };",
+        "explanation": "Structs in C++ group related variables. They are similar to classes but with public members by default."
+    },
+    "topic_10": {
+        "code": "// C++ OOP workaround using structs\nstruct Animal { void speak() { cout << \"Sound\"; } };",
+        "explanation": "Although structs are not ideal for OOP, they can simulate behavior via member functions."
+    },
+    "topic_11": {
+        "code": "#include <fstream>\nofstream fout(\"file.txt\");\nfout << \"Hello\";\nfout.close();",
+        "explanation": "C++ uses file streams like ofstream and ifstream for file input and output operations."
+    },
+    "topic_12": {
+        "code": "// C++ does support exceptions unlike C\ntry {\n throw 5; } catch (...) { cout << \"Error\"; }",
+        "explanation": "Exception handling in C++ is done using try, throw, and catch blocks."
+    },
+    "topic_13": {
+        "code": "// Advanced features like templates, STL, and RAII make C++ powerful for system-level programming.",
+        "explanation": "Advanced topics in C++ include templates, STL containers, and memory-safe patterns like RAII."
+    }
+}
